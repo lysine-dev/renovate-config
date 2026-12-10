@@ -7,6 +7,8 @@
     'helpers:pinGitHubActionDigestsToSemver',
   ],
   semanticCommits: 'disabled',
+  // Default to 7 day dependency cooldowns.
+  minimumReleaseAge: '7 days',
   ignorePresets: [
     // Ensure we get the latest version and are not pinned to old versions.
     'workarounds:javaLTSVersions',
@@ -28,15 +30,6 @@
     },
   ],
   packageRules: [
-    {
-      matchUpdateTypes: [
-        'major',
-        'minor',
-        'patch'
-      ],
-      // Default to 7 day dependency cooldowns.
-      minimumReleaseAge: '7 days',
-    },
     {
       "matchPackageNames": [
         'app.cash.sqldelight*',
